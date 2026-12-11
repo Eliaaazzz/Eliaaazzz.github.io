@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elia Liu — software engineer &amp; researcher</title>
-  <meta name="description" content="Elia (Zhenyu) Liu — GSoC 2026 contributor at Apache Beam, final-year CS at the University of Melbourne. Streaming systems, ML research, and a live demo of the Watch transform.">
+  <title>Elia Liu · AI/ML research engineer</title>
+  <meta name="description" content="Elia (Zhenyu) Liu, AI/ML research engineer in Melbourne. LLM agents and their evaluation, certified robustness for neurosymbolic systems, and open source across Apache Beam, Megatron-LM, torchft and SGLang.">
   <link rel="canonical" href="https://eliaaazzz.github.io/">
-  <meta property="og:title" content="Elia Liu — software engineer &amp; researcher">
-  <meta property="og:description" content="AI/ML researcher & software engineer. Unbounded sources & the Watch transform for Apache Beam (GSoC 2026); research on robust ML and what LLMs quietly can't do.">
+  <meta property="og:title" content="Elia Liu · AI/ML research engineer">
+  <meta property="og:description" content="LLM agents and the evaluation and verification around them. Research intern at CSIRO, University of Melbourne CS graduate, GSoC 2026 at Apache Beam.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eliaaazzz.github.io/">
   <meta property="og:site_name" content="Elia Liu">
@@ -35,7 +35,7 @@
       "https://github.com/Eliaaazzz",
       "https://www.linkedin.com/in/elia-liu"
     ],
-    "jobTitle": "AI/ML Researcher & Software Engineer",
+    "jobTitle": "AI/ML Research Engineer",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Melbourne" }
   }
   </script>
@@ -48,17 +48,18 @@
     <header class="tblock">
       <div class="id">
         <h1>Elia Liu<span class="lt">.</span></h1>
-        <p class="role"><strong>AI/ML researcher &amp; software engineer.</strong>
-          I teach batch systems to run <span class="gs">forever</span> — unbounded sources &amp;
-          the <span class="gs">Watch</span> transform, shipped into
-          <a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam</a>
-          for Google Summer of Code 2026 — and probe what LLMs quietly
-          <span class="gs">can't</span> do: undergraduate researcher at the University of
-          Melbourne, co-supervised by Prof. Toby Murray and Dr Aaron Bembenek (PhD, Harvard).</p>
+        <p class="role"><strong>AI/ML research engineer.</strong>
+          I build <span class="gs">LLM agents</span> and the evaluation and verification around
+          them. Right now I'm a research intern at CSIRO, building an assistant that drives a
+          particle simulation platform through MCP tools. Before that I built
+          <a href="/research/#neurosymbolic">M+IC</a>, a way to <span class="gs">certify</span>
+          systems that pair a neural network with a logic program, and spent Google Summer of
+          Code 2026 shipping streaming into
+          <a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam</a>.</p>
         <div class="cta">
-          <a class="btn primary" href="/blog/beam-python-unbounded-sources/">read the gsoc story →</a>
-          <a class="btn" href="/research/">research sheet</a>
+          <a class="btn primary" href="/research/">research sheet →</a>
           <a class="btn" href="/sde/">sde sheet</a>
+          <a class="btn" href="/blog/beam-python-unbounded-sources/">the gsoc story</a>
         </div>
       </div>
       <div class="photo">
@@ -69,9 +70,9 @@
       </div>
       <div class="meta">
         <div><b>SHEET</b>eliaaazzz.github.io</div>
-        <div><b>REVISION</b>2026-07 · GSoC edition</div>
+        <div><b>REVISION</b>2026-12 · graduate edition</div>
         <div><b>LOCATION</b>Melbourne, AU</div>
-        <div class="lit"><b>STATUS</b>open to 2027 grad roles</div>
+        <div class="lit"><b>STATUS</b>open to 2027 RE / AI eng roles</div>
       </div>
     </header>
 
@@ -92,13 +93,13 @@
 
     <div class="ticker bleed" aria-hidden="true">
       <div class="ticker-track">
-        <span>streaming pipelines</span><span>exactly-once</span><span>honest watermarks</span><span>15 merged PRs @ apache beam</span><span>13.0× → 1.07× gpu padding</span><span>p99 5.3ms @ 10k users</span><span>flink 174/0</span><span>app store, solo</span><span>melbourne, au</span>
-        <span>streaming pipelines</span><span>exactly-once</span><span>honest watermarks</span><span>15 merged PRs @ apache beam</span><span>13.0× → 1.07× gpu padding</span><span>p99 5.3ms @ 10k users</span><span>flink 174/0</span><span>app store, solo</span><span>melbourne, au</span>
+        <span>llm agents</span><span>mcp tool use</span><span>0% → 92.6% certified</span><span>37 / 38 certificates failed re-check</span><span>37 merged PRs @ apache beam</span><span>megatron-lm · torchft · sglang</span><span>13.0× → 1.07× gpu padding</span><span>p99 5.3ms @ 10k users</span><span>app store, solo</span><span>melbourne, au</span>
+        <span>llm agents</span><span>mcp tool use</span><span>0% → 92.6% certified</span><span>37 / 38 certificates failed re-check</span><span>37 merged PRs @ apache beam</span><span>megatron-lm · torchft · sglang</span><span>13.0× → 1.07× gpu padding</span><span>p99 5.3ms @ 10k users</span><span>app store, solo</span><span>melbourne, au</span>
       </div>
     </div>
 
     <section class="fig" aria-labelledby="fig0">
-      <div class="fig-cap" id="fig0"><span class="no">FIG. 0</span><span>the pipeline so far — still streaming</span></div>
+      <div class="fig-cap" id="fig0"><span class="no">FIG. 0</span><span>the pipeline so far, still streaming</span></div>
       <div class="journey" id="journey">
         <div class="j-wrap">
           <div class="j-line" aria-hidden="true"><span class="j-dot"></span></div>
@@ -109,7 +110,7 @@
             </li>
             <li class="j-node">
               <span class="j-logo"><img src="/assets/img/logos/metriful.png" alt="Metriful" width="64" height="64"></span>
-              <b>2025</b><span class="j-t">Metriful — AI nutrition app, solo on the App Store</span>
+              <b>2025</b><span class="j-t">Metriful, an AI nutrition app, solo on the App Store</span>
             </li>
             <li class="j-node">
               <span class="j-logo"><img src="/assets/img/logos/beamwide.png" alt="Apache Beam" width="64" height="64"></span>
@@ -117,7 +118,7 @@
             </li>
             <li class="j-node">
               <span class="j-logo"><img src="/assets/img/logos/gsoc.png" alt="Google Summer of Code" width="64" height="64"></span>
-              <b>may 2026</b><span class="j-t">selected by Google — GSoC, 15 PRs on Beam streaming</span>
+              <b>may 2026</b><span class="j-t">selected by Google for GSoC, Beam streaming</span>
             </li>
             <li class="j-node">
               <span class="j-logo"><img src="/assets/img/logos/bytedance.png" alt="ByteDance" width="64" height="64"></span>
@@ -125,7 +126,11 @@
             </li>
             <li class="j-node">
               <span class="j-logo"><img src="/assets/img/logos/unimelb.png" alt="University of Melbourne" width="64" height="64"></span>
-              <b>now</b><span class="j-t">AI/ML research — robust ML × neurosymbolic</span>
+              <b>jul–nov 2026</b><span class="j-t">M+IC: certifying neural nets paired with logic</span>
+            </li>
+            <li class="j-node">
+              <span class="j-logo"><img src="/assets/img/logos/particles.svg" alt="CSIRO" width="64" height="64"></span>
+              <b>nov 2026</b><span class="j-t">graduated → research intern at CSIRO</span>
             </li>
           </ol>
         </div>
@@ -142,8 +147,8 @@
       <div class="shell">
         <p>Teaching batch systems to run <span class="gs">forever</span>. Unbounded sources,
           honest <span class="gs">watermarks</span>, every file exactly
-          <span class="gs">once</span> — shipped into Apache Beam.</p>
-        <p class="sig">— gsoc 2026 · python sdk · reviewed by the beam pmc chair</p>
+          <span class="gs">once</span>, shipped into Apache Beam.</p>
+        <p class="sig">gsoc 2026 · python sdk · reviewed by the beam pmc chair</p>
       </div>
     </section>
 
@@ -155,7 +160,7 @@
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/metriful.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/blog/graph-vs-loop-agent-harness/">The code came out identical. The tests didn't.</a></h3>
-            <p>The same backend feature built twice — a typed-state graph against a feedback loop,
+            <p>The same backend feature built twice: a typed-state graph against a feedback loop,
               both driving Codex on one frozen spec. Mutation testing broke the tie.</p>
             <div class="refs">agents · codex · benchmark · 12 min · <span class="pr">11/11 vs 6/11</span></div>
           </div>
@@ -175,7 +180,7 @@
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/flink-sq.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/blog/beam-python-local-flink/">A local Flink cluster for Beam Python, start to streaming</a></h3>
-            <p>A real streaming runner on your laptop — live job in the web UI, checkpoints with
+            <p>A real streaming runner on your laptop: live job in the web UI, checkpoints with
               actual state sizes, every WSL2 gotcha documented. Raw screenshots from a live run.</p>
             <div class="refs">apache-beam · flink · 15 min · <span class="pr">#39191 merged</span></div>
           </div>
@@ -185,7 +190,7 @@
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/beam.svg" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/blog/beam-python-watch-transform/">Watch: a polling transform for things that grow</a></h3>
-            <p>Polling SDFs, dedup by hash, termination conditions — and watching a bucket for new
+            <p>Polling SDFs, dedup by hash, termination conditions, and watching a bucket for new
               files, forever. Part 2 of the GSoC streaming story.</p>
             <div class="refs">apache-beam · 30 min · <span class="pr">#39023 merged</span></div>
           </div>
@@ -196,7 +201,7 @@
             <span class="row-ico"><img src="/assets/img/logos/beam.svg" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/blog/beam-python-unbounded-sources/">Teaching Python pipelines to never stop</a></h3>
             <p>The Python SDK had no unbounded sources for a decade. A from-zero tutorial on streaming,
-              Splittable DoFns, and the API I shipped — validated on four runners.</p>
+              Splittable DoFns, and the API I shipped, validated on four runners.</p>
             <div class="refs">apache-beam · 35 min · <span class="pr">#38724 merged</span></div>
           </div>
         </div>
@@ -207,22 +212,41 @@
       <div class="fig-cap" id="fig2"><span class="no">FIG. 2</span><span>selected work</span><a href="/sde/">the SDE sheet →</a></div>
       <div class="rows">
         <div class="row">
-          <span class="when">2025 — now</span>
+          <span class="when">nov 2026 – now</span>
+          <div class="hasico">
+            <span class="row-ico"><img src="/assets/img/logos/particles.svg" alt="" width="46" height="46" loading="lazy"></span>
+            <h3><a href="/sde/#csiro">LLM assistant for particle simulation, CSIRO</a></h3>
+            <p>Research intern. An assistant that looks up simulation data and drives a rendering
+              platform for up to 100 million particles, viewed in VR, through MCP tool calls.
+              Compacting raw particles into grids cut data retrieval from about 7 s to 3 s.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">oct 2026 – now</span>
+          <div>
+            <h3><a href="/sde/#llm-oss">Megatron-LM · torchft · SGLang</a></h3>
+            <p>Merged fixes for a silent replica-divergence bug in torchft and a broken
+              learning-rate schedule in Megatron-LM. Rewrote SGLang's draft-token verification
+              kernel: 1.1× to 26.4× faster across 36 settings.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">dec 2025 – sep 2026</span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/beam.svg" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="/sde/#beam">Apache Beam — GSoC 2026</a></h3>
+            <h3><a href="/sde/#beam">Apache Beam, GSoC 2026</a></h3>
             <p>First public UnboundedSource API in the Python SDK; ML-inference batching
-              13.0× → 1.07× padding; Flink SDF-state OOM fix. 15 merged PRs, reviewed by the
+              13.0× → 1.07× padding; Flink SDF-state OOM fix. 37 merged PRs, reviewed by the
               Beam PMC Chair and Google engineers.</p>
           </div>
         </div>
         <div class="row">
-          <span class="when">2025 — now</span>
+          <span class="when">2025 – now</span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/metriful.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/sde/#metriful">Metriful</a></h3>
-            <p>AI nutrition app on the Apple App Store, built solo — Gemini Vision + LiDAR depth
-              geometry + USDA retrieval, under 3 seconds per meal.</p>
+            <p>AI nutrition app on the Apple App Store, built solo. Gemini Vision, LiDAR depth
+              geometry and USDA retrieval, under 3 seconds per meal.</p>
           </div>
         </div>
         <div class="row">
@@ -230,7 +254,7 @@
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/bytedance.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="/sde/#lumen">Lumen Auction</a></h3>
-            <p>One Redis Lua script as the sole write path — 10K users, p99 5.3 ms, zero sequence
+            <p>One Redis Lua script as the sole write path. 10K users, p99 5.3 ms, zero sequence
               gaps. Outstanding Project Award, top 5 / 100 → ByteDance intern offer.</p>
           </div>
         </div>
@@ -241,21 +265,40 @@
       <div class="fig-cap" id="fig3"><span class="no">FIG. 3</span><span>research</span><a href="/research/">the research page →</a></div>
       <div class="rows">
         <div class="row">
-          <span class="when">2026 — now</span>
+          <span class="when">jul – nov 2026</span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="/research/#compomole">Compositional collapse in LLMs</a></h3>
-            <p>Held-out skill compositions score exactly 0.000 while each atomic skill saturates —
-              traced to generation order, then reversed (0.000 → 0.975). Manuscript in preparation.</p>
+            <h3><a href="/research/#neurosymbolic">M+IC: certifying neural networks paired with logic programs</a></h3>
+            <p>With Prof. Toby Murray &amp; Dr Aaron Bembenek. Certifies 92.62% of two-digit MNIST
+              addition inputs where the published method certifies 0%. Re-checking the published
+              code's certificates in exact arithmetic found 37 of 38 wrong.</p>
           </div>
         </div>
         <div class="row">
-          <span class="when">2026 — now</span>
+          <span class="when">cvpr 2027 · under review</span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="/research/#neurosymbolic">Certified robustness × neurosymbolic reasoning</a></h3>
-            <p>With Prof. Toby Murray &amp; Dr Aaron Bembenek at the University of Melbourne — composing
-              differentiable Datalog (Scallop) with globally-robust networks.</p>
+            <h3><a href="/research/#cvpr-2027">CVPR 2027 submission: a vision-language model that improves itself</a></h3>
+            <p>Co-author. I implemented the two-loop pipeline and ran the main experiments:
+              +11.7 points on five in-distribution and +6.1 on five held-out visual reasoning
+              benchmarks, with no gradient training.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">sep – nov 2026</span>
+          <div>
+            <h3><a href="/research/#gemma-agent">Fine-tuning Gemma 4 31B as a coding agent</a></h3>
+            <p>Kaggle, team of four. Built the agent trajectory pipeline, then traced a regression
+              below the base model to teacher steps with empty reasoning.</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="when">2026</span>
+          <div class="hasico">
+            <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
+            <h3><a href="/research/#compomole">Compositional collapse in LLMs</a></h3>
+            <p>Held-out skill compositions score exactly 0.000 while each atomic skill saturates.
+              Traced to generation order, then reversed (0.000 → 0.975).</p>
           </div>
         </div>
       </div>
@@ -264,10 +307,10 @@
     <section class="fig" aria-labelledby="fig4">
       <div class="fig-cap" id="fig4"><span class="no">FIG. 4</span><span>right now</span></div>
       <div class="now-panel">
-        <div class="now-row"><span class="k">building</span><span class="v"><a href="https://github.com/apache/beam/pull/39461">MatchContinuously on Watch</a> — file discovery with replay-safe dedup (#39461, in review)</span></div>
-        <div class="now-row"><span class="k">in review</span><span class="v"><a href="https://github.com/apache/beam/pull/39090">O(1) timestamp-cursor dedup state</a> — 4.1× throughput on long watches (#39090)</span></div>
-        <div class="now-row"><span class="k">researching</span><span class="v">Why LLM skill compositions collapse to exactly 0.000 — <a href="/research/#compomole">manuscript in prep</a></span></div>
-        <div class="now-row"><span class="k">status</span><span class="v">Final-year CS @ University of Melbourne — open to 2027 new-grad roles</span></div>
+        <div class="now-row"><span class="k">building</span><span class="v">An LLM assistant for particle simulation at <a href="/sde/#csiro">CSIRO</a>, driven through MCP tools</span></div>
+        <div class="now-row"><span class="k">in review</span><span class="v"><a href="/research/#cvpr-2027">A CVPR 2027 submission</a> on self-improving vision-language models</span></div>
+        <div class="now-row"><span class="k">contributing</span><span class="v">LLM training and serving fixes in <a href="/sde/#llm-oss">Megatron-LM, torchft and SGLang</a></span></div>
+        <div class="now-row"><span class="k">status</span><span class="v">CS graduate, University of Melbourne (Nov 2026). Open to 2027 research engineer and AI engineering roles</span></div>
       </div>
     </section>
 
@@ -291,7 +334,7 @@
       </nav>
       <div class="foot-fine">
         <span>© 2026 elia (zhenyu) liu</span>
-        <span>drawn by hand — no framework</span>
+        <span>drawn by hand, no framework</span>
         <span>melbourne, au</span>
       </div>
     </div>

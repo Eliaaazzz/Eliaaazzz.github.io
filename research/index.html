@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research — Elia Liu</title>
-  <meta name="description" content="Research by Zhenyu (Elia) Liu: trustworthy and robust ML, neurosymbolic reasoning, and LLM/VLM evaluation. University of Melbourne.">
+  <title>Research · Elia Liu</title>
+  <meta name="description" content="Research by Zhenyu (Elia) Liu: certified robustness for neurosymbolic systems, LLM agents, and LLM/VLM evaluation.">
   <link rel="canonical" href="https://eliaaazzz.github.io/research/">
-  <meta property="og:title" content="Research — Elia Liu">
-  <meta property="og:description" content="Trustworthy and robust ML, neurosymbolic reasoning, and LLM/VLM evaluation.">
+  <meta property="og:title" content="Research · Elia Liu">
+  <meta property="og:description" content="Certified robustness for neurosymbolic systems, LLM agents, and LLM/VLM evaluation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eliaaazzz.github.io/research/">
   <meta property="og:site_name" content="Elia Liu">
@@ -46,12 +46,12 @@
 
     <header class="pstrip">
       <h1>Research</h1>
-      <div class="cell"><b>FOCUS</b>robust ML · neurosymbolic · LLM eval</div>
+      <div class="cell"><b>FOCUS</b>verified ML · llm agents · evaluation</div>
       <div class="cell"><b>NAME IN PAPERS</b>Zhenyu Liu (Elia)</div>
     </header>
     <p class="page-dek">
       My habit: take a claim the field treats as settled, design the cheapest experiment that could
-      break it, and follow the data — pre-registered protocols, real ground truth, controls that
+      break it, and follow the data. Pre-registered protocols, real ground truth, controls that
       hold everything else constant.
     </p>
 
@@ -60,27 +60,71 @@
       <div class="rows">
 
         <article class="row" id="neurosymbolic">
-          <span class="when">jul 2026 — now<span class="place">SCIE30001 · UniMelb</span></span>
+          <span class="when">jul – nov 2026<span class="place">SCIE30001 · UniMelb</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3>Certified robustness meets neurosymbolic reasoning</h3>
-            <p>Undergraduate researcher, co-supervised by Prof. Toby Murray &amp; Dr Aaron Bembenek</p>
+            <h3>M+IC: certifying neural networks paired with logic programs</h3>
+            <p>Undergraduate researcher, supervised by Prof. Toby Murray &amp; Dr Aaron Bembenek</p>
             <ul>
-              <li>How can differentiable logic programming (<strong>Scallop</strong>) compose with
-                <strong>globally-robust neural networks</strong> to extend formal robustness guarantees
-                beyond purely neural models?</li>
-              <li>Grounding open questions in the core literature — Huang et al., <em>Scallop</em>
-                (NeurIPS 2021); Leino et al., <em>Globally-Robust Neural Networks</em> (ICML 2021).</li>
+              <li><strong>A certificate for the whole system.</strong> M+IC proves that a system's
+                answer cannot be changed by small edits to its input, for systems that combine a
+                neural network with a logic program (Scallop / DeepProbLog). It reuses existing
+                neural verifiers as they are, with no retraining.</li>
+              <li><strong>Two-digit MNIST addition:</strong> certifies <strong>92.62%</strong> of test
+                inputs where the published method certifies 0% (pixel radius 0.005). Attacks show at
+                most 95.36% can be certified. On a robustly trained network it certifies 94.12% with
+                one model run per input.</li>
+              <li><strong>ROAD-R autonomous driving:</strong> certifies <strong>32.80%</strong> of 628
+                frames against the published 6.21%. Re-checking the published code's certificates in
+                exact arithmetic found <strong>37 of 38 wrong</strong> (32-bit rounding). No attack
+                broke any M+IC result across 48 model, program and radius settings.</li>
             </ul>
-            <div class="refs">scallop · rust · pytorch · certified-robustness</div>
+            <div class="refs">pytorch · auto_lirpa · gloro · gurobi · pgd · scallop</div>
+          </div>
+        </article>
+
+        <article class="row" id="cvpr-2027">
+          <span class="when">2026<span class="place">under review</span></span>
+          <div class="hasico">
+            <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
+            <h3>CVPR 2027 submission: a vision-language model that improves itself</h3>
+            <p>Co-author</p>
+            <ul>
+              <li>A vision-language model improves its own prompts and tools, then writes those gains
+                into its weights without gradient training. <strong>I implemented the two-loop
+                pipeline and ran the main experiments.</strong></li>
+              <li>Average accuracy rises by <strong>11.7 points on five in-distribution</strong> and
+                <strong>6.1 points on five held-out</strong> visual reasoning benchmarks. The gain
+                holds on three other models (Gemma 4 31B, Qwen3.6-27B, Qwen3.5-9B).</li>
+            </ul>
+            <div class="refs">vision-language-models · self-improvement · agent-harness</div>
+          </div>
+        </article>
+
+        <article class="row" id="gemma-agent">
+          <span class="when">sep – nov 2026<span class="place">Kaggle · team of four</span></span>
+          <div>
+            <h3><a href="https://www.kaggle.com/competitions/gemma-4-developer-agent">Gemma 4 Developer Agent: fine-tuning Gemma 4 31B as a coding agent</a></h3>
+            <p>Agent data, fine-tuning and evaluation</p>
+            <ul>
+              <li><strong>Built the agent trajectory pipeline.</strong> A teacher model (DeepSeek)
+                ran through the official agent harness 12,301 times. Its 394 successful runs became a
+                3.79M-token training set in Gemma 4's chat format that trains only on reasoning, tool
+                calls and answers.</li>
+              <li><strong>Debugged a regression from the data.</strong> The first adapter scored below
+                the base model (2/8 against 5/8). I traced it to 21% of teacher steps with empty
+                reasoning and excluded them, then wrote the LoRA fine-tuning for the 31B model on four
+                L4 GPUs, splitting layers across the cards.</li>
+            </ul>
+            <div class="refs">google-adk · vllm · lora · peft · gemma-4</div>
           </div>
         </article>
 
         <article class="row" id="compomole">
-          <span class="when">jul 2026 — now<span class="place">independent · manuscript in prep</span></span>
+          <span class="when">jul 2026 – now<span class="place">independent · manuscript in prep</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="https://github.com/Eliaaazzz/compomole">Compositional generalisation in LLMs — a diagnostic on HotMoE (AAAI 2026)</a></h3>
+            <h3><a href="https://github.com/Eliaaazzz/compomole">Compositional generalisation in LLMs: a diagnostic on HotMoE (AAAI 2026)</a></h3>
             <p>Do models that master every skill also master their compositions? Often: exactly no.</p>
             <ul>
               <li><strong>The compositional collapse survives scale.</strong> Five deterministic
@@ -97,7 +141,7 @@
         </article>
 
         <article class="row" id="l2-dialogue">
-          <span class="when">jul 2026 — now<span class="place">independent</span></span>
+          <span class="when">jul 2026 – now<span class="place">independent</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="https://github.com/Eliaaazzz/l2-dialogue-fidelity-pilot">Distribution-level fidelity of LLM-simulated L2 dialogue</a></h3>
@@ -107,7 +151,7 @@
               <li>MMD permutation tests on dialogue-level embeddings (from-scratch DUAL
                 reimplementation), seven L1s × four LLMs; a native-speaker control separates from every
                 L1 (28/28) at empirical Type-I 0.050.</li>
-              <li><strong>Model identity dominates the simulated L1</strong> — within GPT-4o and
+              <li><strong>Model identity dominates the simulated L1.</strong> Within GPT-4o and
                 DeepSeek-V3 no L1 pair is distinguishable after Bonferroni (0/21 each), while the same
                 L1 across models differs in 24/42 cases with 2–5× larger MMD².</li>
             </ul>
@@ -115,27 +159,8 @@
           </div>
         </article>
 
-        <article class="row" id="cato-v">
-          <span class="when">jan — mar 2026<span class="place">with two collaborators</span></span>
-          <div class="hasico">
-            <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="https://github.com/Eliaaazzz/FMD_ICANN">Training-free financial misinformation detection (CATO-V)</a></h3>
-            <p>Beat the fine-tuned state of the art without training a thing.</p>
-            <ul>
-              <li>A DeepSeek V4 pipeline — hybrid retrieval, self-consistency voting, disagreement
-                arbitration, sufficiency-gated abstention — reaches <strong>77.2% accuracy / 0.745
-                macro-F1</strong> on the 1,304-claim Fin-Fact test set, above fine-tuned FMDLlama3 on
-                all eight metrics, in 3.7 minutes at $0.39.</li>
-              <li><strong>Recovered the hidden test labels to evaluate honestly</strong> — matched all
-                1,953 training claims to sources, recovered all 1,304 held-out labels, documented the
-                protocol.</li>
-            </ul>
-            <div class="refs">llm-systems · retrieval · self-consistency</div>
-          </div>
-        </article>
-
         <article class="row" id="portion-bias">
-          <span class="when">oct 2025 — now<span class="place">Metriful · independent</span></span>
+          <span class="when">oct 2025 – now<span class="place">Metriful · independent</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/metriful.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="https://github.com/Eliaaazzz/Metriful">Portion-size bias in vision-language nutrition estimation</a></h3>
@@ -144,7 +169,7 @@
               <li>Across five public benchmarks (~1,300 weighed dishes), Gemini vision models
                 <strong>over-estimate small portions and under-estimate large ones</strong> by up to 34%.</li>
               <li>A depth-grounded corrector roughly halves median calorie error (51% → 26%) under a
-                sub-5-second budget — where monocular relative depth cannot substitute. Ships in
+                sub-5-second budget, where monocular relative depth cannot substitute. Ships in
                 <a href="/sde/#metriful">Metriful</a>.</li>
             </ul>
             <div class="refs">vlm-evaluation · lidar-depth · benchmarks</div>
@@ -157,10 +182,10 @@
     <section class="fig" aria-labelledby="figedu">
       <div class="fig-cap" id="figedu"><span class="no">FIG. 2</span><span>education &amp; methods</span></div>
       <div class="spec">
-        <div class="spec-row"><span class="k">education</span><span class="v">BSc, Computer Science — University of Melbourne, 2024–2026. Software Modelling &amp; Design 84 · Computer Systems 82 · OOSD 82 · Machine Learning 79.</span></div>
-        <div class="spec-row"><span class="k">methods</span><span class="v">Kernel methods &amp; hypothesis testing (MMD/HSIC) · experimental design &amp; ablations · pre-registration · program-checkable ground truth</span></div>
-        <div class="spec-row"><span class="k">systems</span><span class="v">Python (NumPy, PyTorch) · Java · Go · C/C++ · SQL · Docker · Linux · LaTeX · GCP/AWS</span></div>
-        <div class="spec-row"><span class="k">engineering</span><span class="v">The systems half lives on the <a href="/sde/">SDE page</a> — Apache Beam streaming internals for GSoC 2026.</span></div>
+        <div class="spec-row"><span class="k">education</span><span class="v">BSc, Computer Science, University of Melbourne, 2024–2026 (graduated Nov 2026). Science Research Project 88 · Software Modelling &amp; Design 84 · Computer Systems 82 · OOSD 82 · Machine Learning 79.</span></div>
+        <div class="spec-row"><span class="k">methods</span><span class="v">Neural network verification (auto_LiRPA, IBP / CROWN, GloRo) · PGD attacks · kernel methods &amp; hypothesis testing (MMD/HSIC) · experimental design &amp; ablations · held-out evaluation · program-checkable ground truth</span></div>
+        <div class="spec-row"><span class="k">systems</span><span class="v">Python (NumPy, PyTorch) · C/C++ · CUDA · Java · Go · SQL · vLLM · Docker · Linux · LaTeX · GCP/AWS</span></div>
+        <div class="spec-row"><span class="k">engineering</span><span class="v">The systems half lives on the <a href="/sde/">SDE page</a>: Apache Beam streaming internals, LLM training and serving fixes, and the CSIRO agent work.</span></div>
       </div>
     </section>
 
@@ -184,7 +209,7 @@
       </nav>
       <div class="foot-fine">
         <span>© 2026 elia (zhenyu) liu</span>
-        <span>drawn by hand — no framework</span>
+        <span>drawn by hand, no framework</span>
         <span>melbourne, au</span>
       </div>
     </div>
