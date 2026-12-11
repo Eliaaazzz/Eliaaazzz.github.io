@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SDE — Elia Liu</title>
-  <meta name="description" content="Software engineering work: Apache Beam (GSoC 2026), Metriful, Lumen Auction, Aiwason, and open-source contributions across the data ecosystem.">
+  <title>SDE · Elia Liu</title>
+  <meta name="description" content="Software engineering work: an LLM agent at CSIRO, fixes in Megatron-LM, torchft and SGLang, Apache Beam (GSoC 2026), Metriful, Lumen Auction and Aiwason.">
   <link rel="canonical" href="https://eliaaazzz.github.io/sde/">
-  <meta property="og:title" content="SDE — Elia Liu">
-  <meta property="og:description" content="Streaming systems at Apache Beam, an AI nutrition app on the App Store, and a 10K-user real-time auction engine.">
+  <meta property="og:title" content="SDE · Elia Liu">
+  <meta property="og:description" content="An LLM agent for particle simulation, LLM training and serving fixes, streaming systems at Apache Beam, and an AI nutrition app on the App Store.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eliaaazzz.github.io/sde/">
   <meta property="og:site_name" content="Elia Liu">
@@ -46,59 +46,108 @@
 
     <header class="pstrip">
       <h1>Software Engineering</h1>
-      <div class="cell"><b>MERGED PRS @ BEAM</b>15 (30 opened)</div>
+      <div class="cell"><b>MERGED PRS @ BEAM</b>37</div>
       <div class="cell"><b>RUNNERS VALIDATED</b>Dataflow · Flink · Prism · Direct</div>
     </header>
     <p class="page-dek">
-      Distributed data pipelines, GenAI-integrated products, and the occasional lock-free hot path.
-      Most of my public work lives in
-      <a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam</a>;
-      the rest is on <a href="https://github.com/Eliaaazzz">GitHub</a>.
+      LLM agents and tool integrations, LLM training and serving internals, distributed data
+      pipelines, and the occasional lock-free hot path. Most of my public work lives in
+      <a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam</a>
+      and the LLM training stack; the rest is on <a href="https://github.com/Eliaaazzz">GitHub</a>.
     </p>
 
     <section class="fig" aria-labelledby="figexp">
       <div class="fig-cap" id="figexp"><span class="no">FIG. 1</span><span>experience</span></div>
       <div class="rows">
 
+        <article class="row" id="csiro">
+          <span class="when">nov 2026 – now<span class="place">CSIRO · Melbourne</span></span>
+          <div class="hasico">
+            <span class="row-ico"><img src="/assets/img/logos/particles.svg" alt="" width="46" height="46" loading="lazy"></span>
+            <h3>CSIRO, Australia's national science agency</h3>
+            <p>Research intern · AI assistant for large-scale particle simulation</p>
+            <ul>
+              <li>Building an <strong>LLM assistant for an industrial-grade particle simulation
+                platform</strong> (up to 100 million particles, viewed in VR). It looks up simulation
+                data and drives the platform's rendering tools through <strong>MCP</strong> tool
+                calls.</li>
+              <li><strong>Context engineering:</strong> raw particle data is turned into compact grids
+                before it reaches the model, cutting data retrieval from <strong>about 7 s to
+                3 s</strong>.</li>
+            </ul>
+            <div class="refs">python · mcp · llm-tool-use · context-engineering</div>
+          </div>
+        </article>
+
+        <article class="row" id="llm-oss">
+          <span class="when">oct 2026 – now<span class="place">open source · remote</span></span>
+          <div>
+            <h3>LLM training &amp; serving: Megatron-LM, torchft, SGLang, TileLang</h3>
+            <p>PyTorch · C++ / CUDA · collective communication · speculative decoding</p>
+            <ul>
+              <li><strong>Fixed a silent training bug in torchft</strong>
+                (<a href="https://github.com/meta-pytorch/torchft/commit/4ed201f6934752ef31860ba160b85b98cd43629f">#377</a>, merged).
+                Replicas averaging their updates skipped some weights, so copies could silently
+                diverge. In a two-copy test they diverged at step 2 before the fix and matched at
+                every step after. Also merged a timeout fix
+                (<a href="https://github.com/meta-pytorch/torchft/commit/7919ddc2451980f378d78739ff95a6e487ac05dd">#363</a>).</li>
+              <li><strong>Fixed the learning-rate schedule in Megatron-LM</strong>
+                (<a href="https://github.com/NVIDIA/Megatron-LM/pull/8411">#8411</a>, merged) for runs
+                whose batch size grows: warmup ended at step 2 and decay at step 13 against the
+                configured 10 and 100.</li>
+              <li><strong>Rewrote SGLang's draft-token verification kernel</strong>
+                (<a href="https://github.com/sgl-project/sglang/pull/45616">#45616</a>): 1.1× to 26.4×
+                faster across 36 settings, up to 297 MiB less memory, identical results on 3,300 test
+                cases. Merged a TileLang fix
+                (<a href="https://github.com/tile-ai/tilelang/pull/3392">#3392</a>).</li>
+            </ul>
+            <div class="refs">pytorch · cuda · c++ · distributed-training · speculative-decoding</div>
+          </div>
+        </article>
+
         <article class="row" id="beam">
-          <span class="when">dec 2025 — now<span class="place">Apache Software Fdn.</span></span>
+          <span class="when">dec 2025 – sep 2026<span class="place">Apache Software Fdn.</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/beam.svg" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam — Google Summer of Code 2026</a></h3>
+            <h3><a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz">Apache Beam, Google Summer of Code 2026</a></h3>
             <p>Python SDK &amp; portable runners · mentor: Yi Hu (Google)</p>
             <ul>
               <li>Designed and shipped the <strong>first public UnboundedSource API in the Python SDK</strong>
-                (<a href="https://github.com/apache/beam/pull/38724">#38724</a>) — Java-aligned watermark,
+                (<a href="https://github.com/apache/beam/pull/38724">#38724</a>,
+                <a href="https://github.com/apache/beam/pull/38892">#38892</a>), with Java-aligned watermark,
                 checkpoint, and split semantics, validated on Dataflow v2, Flink (174/0), Prism, Direct.
                 <a href="/blog/beam-python-unbounded-sources/">Write-up</a>.</li>
               <li>Ported the <strong>Watch transform</strong> as a polling Splittable DoFn
-                (<a href="https://github.com/apache/beam/pull/39023">#39023</a>), plus an O(1)
-                high-water-mark dedup cursor with 4.1× throughput, in review
-                (<a href="https://github.com/apache/beam/pull/39090">#39090</a>).
+                (<a href="https://github.com/apache/beam/pull/39023">#39023</a>), later ported to
+                Java (<a href="https://github.com/apache/beam/pull/39746">#39746</a>), plus an O(1) high-water-mark dedup cursor
+                (<a href="https://github.com/apache/beam/pull/39090">#39090</a>): 4.1× the output in a
+                240-second Dataflow test, with exactly-once delivery.
                 <a href="/blog/beam-python-watch-transform/">Write-up</a>.</li>
               <li>Built <strong>length-, size-, and content-aware dynamic batching</strong> for ML inference
                 across 16 ModelHandlers (<a href="https://github.com/apache/beam/pull/37565">#37565</a>,
                 <a href="https://github.com/apache/beam/pull/37532">#37532</a>,
                 <a href="https://github.com/apache/beam/pull/37428">#37428</a>,
-                <a href="https://github.com/apache/beam/pull/37945">#37945</a>) — official-benchmark
+                <a href="https://github.com/apache/beam/pull/37945">#37945</a>,
+                <a href="https://github.com/apache/beam/pull/40682">#40682</a>). Official-benchmark
                 padding waste drops from 13.0× to 1.07×.</li>
               <li>Fixed an <strong>OOM from SDF state leakage on the Flink runner</strong>
                 (<a href="https://github.com/apache/beam/pull/39191">#39191</a>); proposed SDF
                 self-checkpointing for portable Spark
                 (<a href="https://github.com/apache/beam/pull/39331">#39331</a>).</li>
-              <li><strong>15 merged PRs</strong> across Python, Java, and four runners — reviewed by
-                Beam PMC Chair Kenn Knowles and Google engineers.</li>
+              <li><strong><a href="https://github.com/apache/beam/pulls?q=is%3Apr+author%3AEliaaazzz+is%3Amerged">37 merged PRs</a></strong>
+                across Python, Java, and four runners, reviewed by Beam PMC Chair Kenn Knowles and
+                Google engineers.</li>
             </ul>
             <div class="refs">python · java · splittable-dofn · flink · spark · dataflow</div>
           </div>
         </article>
 
         <article class="row" id="metriful">
-          <span class="when">2025 — now<span class="place">App Store</span></span>
+          <span class="when">2025 – now<span class="place">App Store</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/metriful.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="https://github.com/Eliaaazzz/Metriful">Metriful</a></h3>
-            <p>Founder &amp; full-stack engineer — AI nutrition app, one codebase for iOS and web</p>
+            <p>Founder &amp; full-stack engineer · AI nutrition app, one codebase for iOS and web</p>
             <ul>
               <li>Designed and launched solo on the <strong>Apple App Store</strong>: camera-first pipeline
                 of Gemini Vision → LiDAR/ARKit depth geometry → USDA retrieval → residual correction.</li>
@@ -115,10 +164,10 @@
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/bytedance.png" alt="" width="46" height="46" loading="lazy"></span>
             <h3><a href="https://github.com/Eliaaazzz/live-auction-system">Lumen Auction</a></h3>
-            <p>Team lead &amp; backend — Outstanding Project Award, top 5 / 100 → ByteDance intern offer</p>
+            <p>Team lead &amp; backend · Outstanding Project Award, top 5 / 100 → ByteDance intern offer</p>
             <ul>
               <li>Bid engine on <strong>single-threaded Redis plus one Lua script as the sole write
-                path</strong> — validation, replay-safe dedup, anti-snipe, sequencing, and event append in
+                path</strong>: validation, replay-safe dedup, anti-snipe, sequencing, and event append in
                 one lock-free atomic decision. 10K-user public-internet test holds
                 <strong>p95 0.46 ms / p99 5.3 ms, zero sequence gaps</strong>.</li>
               <li>Led the Go gateway, core services, and deployment; one room sustains
@@ -130,14 +179,14 @@
         </article>
 
         <article class="row" id="aiwason">
-          <span class="when">may — oct 2025<span class="place">Melbourne</span></span>
+          <span class="when">may – oct 2025<span class="place">Melbourne</span></span>
           <div>
             <h3><a href="https://aiwasontech.com">Aiwason</a></h3>
-            <p>Software engineer — enterprise SaaS web platform</p>
+            <p>Software engineer · enterprise SaaS web platform</p>
             <ul>
               <li>Built and deployed the platform for an enterprise SaaS serving
-                <strong>3,000+ clients</strong> including Fortune 500 companies — Next.js, strictly-typed
-                TypeScript.</li>
+                <strong>3,000+ clients</strong> including Fortune 500 companies, in Next.js and
+                strictly-typed TypeScript.</li>
               <li>Cut page load 40% via SSR, code splitting, and image optimization; 95+ Lighthouse,
                 100% SEO.</li>
             </ul>
@@ -146,17 +195,18 @@
         </article>
 
         <article class="row" id="research-intern">
-          <span class="when">jul 2026 — now<span class="place">Uni. of Melbourne</span></span>
+          <span class="when">jul – nov 2026<span class="place">Uni. of Melbourne</span></span>
           <div class="hasico">
             <span class="row-ico"><img src="/assets/img/logos/unimelb.png" alt="" width="46" height="46" loading="lazy"></span>
-            <h3><a href="/research/#neurosymbolic">Research intern — robust ML &amp; neurosymbolic systems</a></h3>
+            <h3><a href="/research/#neurosymbolic">Undergraduate researcher, formal verification of AI systems</a></h3>
             <p>With Prof. Toby Murray &amp; Dr Aaron Bembenek</p>
             <ul>
-              <li>Prototyping neurosymbolic pipelines in Scallop (differentiable Datalog, Rust core),
-                toward combining certified-robust networks with symbolic reasoning — details on the
-                <a href="/research/">research page</a>.</li>
+              <li>Built M+IC, which certifies systems that combine a neural network with a logic
+                program by reusing existing neural verifiers, with no retraining. 92.62% certified on
+                two-digit MNIST addition where the published method certifies 0%. Details on the
+                <a href="/research/#neurosymbolic">research page</a>.</li>
             </ul>
-            <div class="refs">scallop · rust · pytorch · datalog</div>
+            <div class="refs">pytorch · auto_lirpa · gloro · gurobi · scallop</div>
           </div>
         </article>
 
@@ -200,9 +250,9 @@
     <section class="fig" aria-labelledby="figtool">
       <div class="fig-cap" id="figtool"><span class="no">FIG. 3</span><span>toolbox</span></div>
       <div class="spec">
-        <div class="spec-row"><span class="k">languages</span><span class="v">Python · Java · TypeScript · Go · C · C++ · SQL</span></div>
+        <div class="spec-row"><span class="k">languages</span><span class="v">Python · C · C++ · CUDA · Java · TypeScript · Go · SQL</span></div>
         <div class="spec-row"><span class="k">data &amp; streaming</span><span class="v">Apache Beam · Flink · Spark · Kafka · Dataflow · PostgreSQL · MySQL · Redis (+ Lua)</span></div>
-        <div class="spec-row"><span class="k">llm / genai</span><span class="v">OpenAI / Gemini / Claude / Doubao APIs · RAG · multi-agent orchestration · Beam RunInference</span></div>
+        <div class="spec-row"><span class="k">llm / genai</span><span class="v">MCP · LLM tool use · agent harnesses · context engineering · LoRA / PEFT · vLLM · SGLang · Google ADK · OpenAI / Gemini / Claude / Doubao APIs · RAG · Beam RunInference</span></div>
         <div class="spec-row"><span class="k">frontend</span><span class="v">React · React Native · Expo · Next.js · Tailwind</span></div>
         <div class="spec-row"><span class="k">backend</span><span class="v">Spring Boot · Node.js · Go · REST / WebSockets · JWT / OAuth2</span></div>
         <div class="spec-row"><span class="k">infra</span><span class="v">Docker · GCP / AWS / Cloudflare · GitHub Actions · Linux / Nginx · k6 · Playwright</span></div>
@@ -229,7 +279,7 @@
       </nav>
       <div class="foot-fine">
         <span>© 2026 elia (zhenyu) liu</span>
-        <span>drawn by hand — no framework</span>
+        <span>drawn by hand, no framework</span>
         <span>melbourne, au</span>
       </div>
     </div>
